@@ -5,7 +5,6 @@
 #include <stdexcept>
 using namespace std;
 
-// Base Class
 class Consultation {
 protected:
     string name;
@@ -15,7 +14,6 @@ protected:
     const double platformCharge;
 
 public:
-    // Constructor
     Consultation(string n, int d, int r, double b)
         : name(n), duration(d), repeatPatient(r),
           baseFee(b), platformCharge(50) {
@@ -31,19 +29,17 @@ public:
         return name;
     }
 
-    // Virtual function
+    
     virtual double fee() = 0;
 
     virtual ~Consultation() {}
 };
 
-// Derived Class 1
 class GeneralConsult : public Consultation {
 public:
     GeneralConsult(string n, int d, int r)
         : Consultation(n, d, r, 300) {}
 
-    // Function overriding
     double fee() override {
 
         double durationCharge = duration * 2;
@@ -70,13 +66,11 @@ public:
     }
 };
 
-// Derived Class 2
 class SpecialistConsult : public Consultation {
 public:
     SpecialistConsult(string n, int d, int r)
         : Consultation(n, d, r, 700) {}
 
-    // Function overriding
     double fee() override {
 
         double durationCharge = duration * 5;
@@ -103,13 +97,11 @@ public:
     }
 };
 
-// Derived Class 3
 class FollowUpConsult : public Consultation {
 public:
     FollowUpConsult(string n, int d, int r)
         : Consultation(n, d, r, 200) {}
 
-    // Function overriding
     double fee() override {
 
         double durationCharge = duration * 2;
@@ -136,7 +128,6 @@ public:
     }
 };
 
-// Booking Desk Class
 class BookingDesk {
 public:
 
@@ -173,10 +164,8 @@ public:
     }
 };
 
-// Main Function
-int main() {
-    cout << "\n*** NEW TELEMEDICINE CODE IS RUNNING ***\n";
 
+int main() {
     Consultation* bookings[50] = {NULL};
 
     int n, count = 0;
@@ -193,7 +182,6 @@ int main() {
         if (cin.fail() || n < 1 || n > 50)
             throw invalid_argument("Invalid number of bookings!");
 
-        // Taking input from user
         for (int i = 0; i < n; i++) {
 
             string name;
@@ -229,7 +217,6 @@ int main() {
             if (cin.fail() || (repeat != 0 && repeat != 1))
                 throw invalid_argument("Enter 1 or 0!");
 
-            // Creating derived class objects
             if (type == 1) {
                 bookings[count] =
                     new GeneralConsult(name, duration, repeat);
@@ -249,7 +236,7 @@ int main() {
             count++;
         }
 
-        // Printing fee statement
+        
         BookingDesk desk;
         desk.printStatement(bookings, count);
 
@@ -259,7 +246,6 @@ int main() {
         cout << "\nERROR: " << e.what() << endl;
     }
 
-    // Deleting allocated objects
     for (int i = 0; i < count; i++) {
         delete bookings[i];
     }
